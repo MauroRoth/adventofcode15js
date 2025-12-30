@@ -11,7 +11,8 @@ async function leerTxt() {
 
 async function ternasValores() {
     const entrada = await leerTxt();
-    const valores = entrada.split('\n').map(item=>item.split('x'));
+    const data = entrada.split('\n').map(item=>item.split('x'));
+    valores = data.map(item=>item.map(Number))
     return valores;
 }
 
@@ -32,3 +33,23 @@ async function papelRegalo() {
 papelRegalo().then(console.log)
 
 ///////////////////// PARTE SEGUNDA ////////////////////////////
+let calcPerimetroRect = (l1,l2) => 2*(l1+l2);
+let calcLongLazo = (l,w,h) => l*w*h;
+let minPerimetroRect = (p1,p2,p3) => Math.min(p1,p2,p3);
+let calcLongTotalCinta = (l,w,h) => {
+  let p1 = calcPerimetroRect(h,w);
+  let p2 = calcPerimetroRect(h,l);
+  let p3 = calcPerimetroRect(w,l);
+  return minPerimetroRect(p1,p2,p3) + calcLongLazo(l,w,h);
+};
+
+async function cintaRegalo() {
+    const datos = await ternasValores();
+    let acum = 0;
+    datos.forEach(element => {
+        acum += calcLongTotalCinta(element[0],element[1],element[2]);
+    });
+    return acum;
+}
+
+cintaRegalo().then(console.log)
